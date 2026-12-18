@@ -54,7 +54,7 @@ distant$ lerobot-dataset-viz \
     --mode distant \
     --grpc-port 9876
 
-local$ rerun rerun+http://IP:GRPC_PORT/proxy
+local$ rerun rerun+http://IP:GRPC_PORT/relay
 ```
 
 """
@@ -134,8 +134,9 @@ def visualize_dataset(
     gc.collect()
 
     if mode == "distant":
-        server_uri = rr.serve_grpc(grpc_port=grpc_port)
-        print(f"Connect to a Rerun Server: rerun rerun+http://IP:{grpc_port}/proxy")
+        # Listen on all interfaces, so the viewer on the local machine can connect.
+        server_uri = rr.serve_relay(bind_ip="0.0.0.0", grpc_port=grpc_port)
+        print(f"Connect to a Rerun Server: rerun rerun+http://IP:{grpc_port}/relay")
         rr.serve_web_viewer(open_browser=False, web_port=web_port, connect_to=server_uri)
 
     logging.info("Logging to Rerun")
@@ -236,7 +237,7 @@ def main():
             "Mode of viewing between 'local' or 'distant'. "
             "'local' requires data to be on a local machine. It spawns a viewer to visualize the data locally. "
             "'distant' creates a server on the distant machine where the data is stored. "
-            "Visualize the data by connecting to the server with `rerun rerun+http://IP:GRPC_PORT/proxy` on the local machine."
+            "Visualize the data by connecting to the server with `rerun rerun+http://IP:GRPC_PORT/relay` on the local machine."
         ),
     )
     parser.add_argument(
