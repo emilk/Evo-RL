@@ -199,7 +199,7 @@ class RecordConfig:
     policy: PreTrainedConfig | None = None
     # Display all cameras on screen
     display_data: bool = False
-    # Display data on a remote Rerun server
+    # Display data on a remote Rerun server, started there with `rerun --bind 0.0.0.0`
     display_ip: str | None = None
     # Port of the remote Rerun server
     display_port: int | None = None
