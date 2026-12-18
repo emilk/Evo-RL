@@ -39,7 +39,7 @@ def init_rerun(
     rr.init(session_name)
     memory_limit = os.getenv("LEROBOT_RERUN_MEMORY_LIMIT", "10%")
     if ip and port:
-        rr.connect_grpc(url=f"rerun+http://{ip}:{port}/proxy")
+        rr.connect_grpc(url=f"rerun+http://{ip}:{port}/relay")
     else:
         rr.spawn(memory_limit=memory_limit)
 
